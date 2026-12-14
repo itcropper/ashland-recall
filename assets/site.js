@@ -22,6 +22,8 @@
   function link(href, text) {
     var a = document.createElement("a");
     a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
     a.textContent = text;
     return a;
   }
@@ -34,7 +36,7 @@
   if (isContact(C.contactUrl)) {
     $all("[data-contact]").forEach(function (el) {
       var a = el.querySelector("a");
-      if (a) a.href = C.contactUrl.trim();
+      if (a) { a.href = C.contactUrl.trim(); a.target = "_blank"; a.rel = "noopener noreferrer"; }
       el.hidden = false;
     });
   }
