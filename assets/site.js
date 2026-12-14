@@ -178,7 +178,7 @@
 
     $all('[data-vote="' + who + '"]').forEach(function (el) {
       el.querySelector("[data-vote-text]").textContent =
-        "On December 17, 2026, Director " + NAMES[who] + " " + PHRASE[v] + " the TSC Plan" +
+        "On December 17, 2026, board member " + NAMES[who] + " " + PHRASE[v] + " the TSC Plan" +
         (tally ? " (" + tally + ")" : "") + ".";
       addVoteSource(el.querySelector("[data-vote-src]"));
       el.hidden = false;
