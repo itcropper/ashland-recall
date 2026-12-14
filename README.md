@@ -15,16 +15,16 @@ Day-to-day changes happen in `assets/config.js` only. The pages are fully readab
 |---|---|
 | `campaignName` | Name in the header on every page. |
 | `stage` | Status banner on every page. `"pledge"`: no petition filed, collecting pledges. `"circulating"`: petitions approved, sign in person, with "Day N of 90". `"submitted"`: county is verifying. |
-| `formUrl` | Google Form link used by both "Pledge to sign" and "Volunteer to collect signatures". Paste the URL exactly as Google gives it. Empty shows a grey "Pledge form opens soon" notice instead of buttons. |
+| `formUrl` | Google Form link used by both "Pledge to sign" and "Volunteer to collect signatures". Paste the URL exactly as Google gives it. Empty shows a "Pledge form opens soon" notice instead of buttons. |
 | `contactUrl` | Instagram DM link, other https link, or `mailto:` address. Empty hides the "Contact the organizers" link in the footer. |
 | `signaturesRequired` | The exact number from the Jackson County Clerk. While `null`, the pages show `signaturesEstimateText` and the trackers measure against 1,600 (low end of the estimate). |
 | `signaturesEstimateText` | Estimate wording shown while the number above is `null`. |
 | `bufferPct` | Cushion for the goal tick. Goal = required x (1 + bufferPct/100). 30 means 130%. |
-| `pledges` | Pledge counts per director, edited by hand. Ignored if `countCsvUrl` loads. |
+| `pledges` | Pledge counts per board member, edited by hand. Ignored if `countCsvUrl` loads. |
 | `countCsvUrl` | Optional live counts, see below. |
 | `circulators` | Number of volunteers signed up to collect. Shown on the overview page. |
 | `filedDate` | `"YYYY-MM-DD"` date stamped on the SEL 350. With `stage: "circulating"` it drives "Day N of 90". |
-| `vote` | The Dec 17, 2026 TSC Plan vote. **Do not set without the document in front of you** (minutes or the meeting recording). Each director: `"yes"`, `"no"`, `"abstain"` or `"absent"`. `tally` like `"4-0"`, `sourceUrl` a link to the record. While a director's value is `null`, every vote line about them stays hidden. A `"yes"` also shows the "She voted for the TSC Plan" ground on that director's page. |
+| `vote` | The Dec 17, 2026 TSC Plan vote. **Do not set without the document in front of you** (minutes or the meeting recording). Each board member: `"yes"`, `"no"`, `"abstain"` or `"absent"`. `tally` like `"4-0"`, `sourceUrl` a link to the record. While a director's value is `null`, every vote line about them stays hidden. A `"yes"` also shows the "She voted for the TSC Plan" ground on that director's page. |
 | `verified.fergusonVotedJuly2025Consent` | **Do not set without the document in front of you.** Shows the July 10, 2025 minutes card on the Ferguson page. Check the minutes that she was sworn in before the consent agenda and voted on it. |
 | `verified.dysonChairYears` | **Do not set without the document in front of you.** Shows "Chaired the board in 2024-25 and 2025-26." on the Dyson page. Check the organizational meeting minutes for both years. |
 | `sponsorLine` | First line of the footer on every page. |

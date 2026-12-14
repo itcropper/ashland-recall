@@ -63,6 +63,15 @@
   var st = stageText();
   if (st) $all("[data-stage-text]").forEach(function (el) { el.textContent = st; });
 
+  /* "You are here" stop on the winding path: 1 while pledging (the HTML default),
+     3 while circulating, 4 once submitted */
+  var STOP = { pledge: 1, circulating: 3, submitted: 4 };
+  var stop = STOP[C.stage] || 1;
+  $all("[data-path]").forEach(function (el) {
+    el.classList.remove("at-1", "at-3", "at-4");
+    el.classList.add("at-" + stop);
+  });
+
   /* Signature requirement text */
   var required = toCount(C.signaturesRequired);
   if (required !== null && required > 0) {
@@ -208,9 +217,9 @@
     $all("[data-pledge-actions]").forEach(function (el) {
       el.textContent = "";
       var a1 = link(C.formUrl.trim(), "Pledge to sign");
-      a1.className = "btn btn-primary";
+      a1.className = "btn btn-white";
       var a2 = link(C.formUrl.trim(), "Volunteer to collect signatures");
-      a2.className = "btn btn-secondary";
+      a2.className = "btn btn-ghost";
       el.appendChild(a1);
       el.appendChild(a2);
     });
