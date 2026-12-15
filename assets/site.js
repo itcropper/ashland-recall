@@ -84,7 +84,10 @@
     goalOnly = null;
     $all("[data-signatures]").forEach(function (el) {
       var buf0 = typeof C.bufferPct === "number" && C.bufferPct >= 0 ? C.bufferPct : 30;
-      el.textContent = "Required for each petition: " + fmt(required) + " valid signatures. Our goal is " + fmt(Math.ceil(required * (1 + buf0 / 100))) + ", which leaves a " + buf0 + "% cushion for signatures the county rejects.";
+      var cnt0 = toCount(C.bufferCount);
+      el.textContent = cnt0 !== null && cnt0 > 0 ?
+        "Required for each petition: " + fmt(required) + " valid signatures. Our goal is " + fmt(required + cnt0) + ", which leaves a cushion of " + fmt(cnt0) + " for signatures the county rejects." :
+        "Required for each petition: " + fmt(required) + " valid signatures. Our goal is " + fmt(Math.ceil(required * (1 + buf0 / 100))) + ", which leaves a " + buf0 + "% cushion for signatures the county rejects.";
     });
   } else {
     required = null;
@@ -105,7 +108,9 @@
   function renderTrackers() {
     var base = required || ESTIMATE_LOW;
     var buffer = typeof C.bufferPct === "number" && C.bufferPct >= 0 ? C.bufferPct : 30;
-    var goal = goalOnly || Math.ceil(base * (1 + buffer / 100));
+    var bufCount = required ? toCount(C.bufferCount) : null;
+    if (!(bufCount > 0)) bufCount = null;
+    var goal = goalOnly || (bufCount ? base + bufCount : Math.ceil(base * (1 + buffer / 100)));
     $all("[data-tracker]").forEach(function (el) {
       var who = el.getAttribute("data-tracker");
       var p = pledges[who] || 0;
@@ -131,7 +136,7 @@
         (required ? "Required: " : "Low end of estimate: ") + fmt(base);
       reqLabel.hidden = !!goalOnly;
       legend.querySelector("[data-goal-label]").textContent = goalOnly ?
-        "Goal: " + fmt(goal) : "Goal with " + buffer + "% cushion: " + fmt(goal);
+        "Goal: " + fmt(goal) : (bufCount ? "Goal with a cushion of " + fmt(bufCount) + ": " : "Goal with " + buffer + "% cushion: ") + fmt(goal);
 
       if (!required && !goalOnly && C.signaturesEstimateText) {
         note.textContent = "Signatures required: " + C.signaturesEstimateText + ".";
