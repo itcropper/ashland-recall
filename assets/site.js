@@ -76,7 +76,8 @@
   var required = toCount(C.signaturesRequired);
   if (required !== null && required > 0) {
     $all("[data-signatures]").forEach(function (el) {
-      el.textContent = "Required for each petition: " + fmt(required) + " valid signatures (Jackson County Clerk).";
+      var buf0 = typeof C.bufferPct === "number" && C.bufferPct >= 0 ? C.bufferPct : 30;
+      el.textContent = "Required for each petition: " + fmt(required) + " valid signatures. Our goal is " + fmt(Math.ceil(required * (1 + buf0 / 100))) + ", which leaves a " + buf0 + "% cushion for signatures the county rejects.";
     });
   } else {
     required = null;
