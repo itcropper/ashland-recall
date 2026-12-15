@@ -14,7 +14,7 @@
 window.RECALL = {
   campaignName: "Ashland Recall",              // working name
   stage: "pledge",                             // "pledge" | "circulating" | "submitted"
-  formUrl: "",                                 // Google Form link. Empty = buttons show "Pledge form opens soon"
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSf7WNgTKEv9vLSy92p0qUpuqNGi4toJdiCnyLN8__fP99IGGg/viewform",                                 // Google Form link. Empty = buttons show "Pledge form opens soon"
   contactUrl: "",                              // Instagram DM or email link. Empty = hide
   signaturesRequired: null,                    // exact number from Jackson County Clerk. null = show estimate text
   signaturesEstimateText: "about 1,600 to 1,900 (estimate, awaiting the county's number)",
