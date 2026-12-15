@@ -235,5 +235,11 @@
       el.appendChild(a1);
       el.appendChild(a2);
     });
+    /* Every other pledge call to action goes straight to the form in a new tab */
+    $all('a[href="#pledge"]').forEach(function (a) {
+      a.setAttribute("href", C.formUrl.trim());
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
   }
 })();
