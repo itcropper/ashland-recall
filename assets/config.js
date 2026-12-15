@@ -32,8 +32,8 @@ window.RECALL = {
     sourceUrl: ""
   },
   verified: {                                  // flip to true only after checking the document
-    fergusonVotedJuly2025Consent: false,
-    dysonChairYears: false
+    fergusonVotedJuly2025Consent: true,
+    dysonChairYears: true
   },
   sponsorLine: "Organized by Ashland parents and residents. Not affiliated with the Ashland School District."
 };
