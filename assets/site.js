@@ -74,13 +74,21 @@
 
   /* Signature requirement text */
   var required = toCount(C.signaturesRequired);
-  if (required !== null && required > 0) {
+  var goalOnly = toCount(C.signatureGoal);
+  if (goalOnly !== null && goalOnly > 0) {
+    required = null;
+    $all("[data-signatures]").forEach(function (el) {
+      el.textContent = "Our goal for each petition is " + fmt(goalOnly) + " signatures.";
+    });
+  } else if (required !== null && required > 0) {
+    goalOnly = null;
     $all("[data-signatures]").forEach(function (el) {
       var buf0 = typeof C.bufferPct === "number" && C.bufferPct >= 0 ? C.bufferPct : 30;
       el.textContent = "Required for each petition: " + fmt(required) + " valid signatures. Our goal is " + fmt(Math.ceil(required * (1 + buf0 / 100))) + ", which leaves a " + buf0 + "% cushion for signatures the county rejects.";
     });
   } else {
     required = null;
+    goalOnly = null;
     if (C.signaturesEstimateText) {
       $all("[data-signatures]").forEach(function (el) {
         el.textContent = "Signatures needed for each petition: " + C.signaturesEstimateText + ".";
@@ -97,7 +105,7 @@
   function renderTrackers() {
     var base = required || ESTIMATE_LOW;
     var buffer = typeof C.bufferPct === "number" && C.bufferPct >= 0 ? C.bufferPct : 30;
-    var goal = Math.ceil(base * (1 + buffer / 100));
+    var goal = goalOnly || Math.ceil(base * (1 + buffer / 100));
     $all("[data-tracker]").forEach(function (el) {
       var who = el.getAttribute("data-tracker");
       var p = pledges[who] || 0;
@@ -111,18 +119,21 @@
       count.textContent = fmt(p) + (p === 1 ? " pledge" : " pledges");
       fill.style.width = Math.min(p / goal, 1) * 100 + "%";
       req.style.left = (base / goal) * 100 + "%";
+      req.hidden = !!goalOnly;
       bar.setAttribute("aria-valuemin", "0");
       bar.setAttribute("aria-valuemax", String(goal));
       bar.setAttribute("aria-valuenow", String(Math.min(p, goal)));
       bar.setAttribute("aria-valuetext", fmt(p) + " pledges. " +
-        (required ? "Required " : "Low end of estimate ") + fmt(base) + ". Goal " + fmt(goal) + ".");
+        (goalOnly ? "" : (required ? "Required " : "Low end of estimate ") + fmt(base) + ". ") + "Goal " + fmt(goal) + ".");
 
-      legend.querySelector("[data-req-label]").textContent =
+      var reqLabel = legend.querySelector("[data-req-label]");
+      reqLabel.textContent = goalOnly ? "" :
         (required ? "Required: " : "Low end of estimate: ") + fmt(base);
-      legend.querySelector("[data-goal-label]").textContent =
-        "Goal with " + buffer + "% cushion: " + fmt(goal);
+      reqLabel.hidden = !!goalOnly;
+      legend.querySelector("[data-goal-label]").textContent = goalOnly ?
+        "Goal: " + fmt(goal) : "Goal with " + buffer + "% cushion: " + fmt(goal);
 
-      if (!required && C.signaturesEstimateText) {
+      if (!required && !goalOnly && C.signaturesEstimateText) {
         note.textContent = "Signatures required: " + C.signaturesEstimateText + ".";
         note.hidden = false;
       } else {
