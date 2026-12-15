@@ -16,7 +16,7 @@ window.RECALL = {
   stage: "pledge",                             // "pledge" | "circulating" | "submitted"
   formUrl: "https://forms.gle/EuKGXb6TutJ6z2kMA",                                 // Google Form link. Empty = buttons show "Pledge form opens soon"
   contactUrl: "",                              // Instagram DM or email link. Empty = hide
-  signatureGoal: 2738,                         // the one number shown on the site. null = fall back to signaturesRequired + bufferPct
+  signatureGoal: 2590,                         // the one number shown on the site. null = fall back to signaturesRequired + bufferPct
   signaturesRequired: null,                    // exact number from Jackson County Clerk. null = show estimate text
   signaturesEstimateText: "about 1,600 to 1,900 (estimate, awaiting the county's number)",
   bufferPct: 25,                               // goal = required * 1.25
