@@ -592,3 +592,16 @@ mark { background: none; color: var(--pink); font-weight: 900; font-size: max(1.
 .purpose { max-width: 62ch; margin-bottom: 26px; }
 .count-note { font-size: 15px; margin: 16px 0 0; max-width: 60ch; }
 #standing .count-note + .circulators { margin-top: 18px; }
+
+/* Four seats on the overview */
+#cases .wrap-wide { display: block; }
+#cases .cases-intro { max-width: 70ch; margin: 0 0 30px; }
+#cases .seats { gap: 20px; }
+@media (min-width: 640px) and (max-width: 819px) { #cases .seats { grid-template-columns: 1fr; } }
+.seat-top { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
+.seat-top h3 { margin-bottom: 0; }
+.seat-avatar { flex: none; width: 96px; height: 96px; border-radius: 50%; border: 4px solid var(--white); box-shadow: 0 0 0 4px var(--indigo); overflow: hidden; display: grid; place-items: center; background: var(--pink); color: var(--white); font-weight: 900; font-size: 56px; line-height: 1; }
+.seat-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait-num { aspect-ratio: 1; border-radius: 50%; border: 8px solid var(--white); box-shadow: 0 0 0 7px var(--indigo); background: var(--pink); color: var(--white); display: grid; place-items: center; }
+.portrait-num span { font-weight: 900; font-size: clamp(150px, 22vw, 230px); line-height: 1; letter-spacing: -0.04em; }
+@media print { .portrait-num { display: none !important; } }

@@ -9,7 +9,7 @@
   var C = window.RECALL || {};
   var ESTIMATE_LOW = 1600; // low end of the estimate, used while signaturesRequired is null
   var VOTE_VALUES = { yes: 1, no: 1, abstain: 1, absent: 1 };
-  var NAMES = { ferguson: "Ferguson", dyson: "Dyson" };
+  var NAMES = { ruby: "Ruby", ferguson: "Ferguson", dyson: "Dyson", hatch: "Hatch" };
 
   function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function fmt(n) { return Number(n).toLocaleString("en-US"); }
@@ -100,10 +100,8 @@
   }
 
   /* Pledge trackers */
-  var pledges = {
-    ferguson: toCount(C.pledges && C.pledges.ferguson) || 0,
-    dyson: toCount(C.pledges && C.pledges.dyson) || 0
-  };
+  var pledges = {};
+  Object.keys(NAMES).forEach(function (who) { pledges[who] = toCount(C.pledges && C.pledges[who]) || 0; });
 
   function renderTrackers() {
     var base = required || ESTIMATE_LOW;
@@ -121,7 +119,7 @@
       var legend = el.querySelector(".tracker-legend");
       var note = el.querySelector(".tracker-note");
 
-      count.textContent = fmt(p) + (p === 1 ? " pledge" : " pledges");
+      count.textContent = p === 0 ? "Just opened" : fmt(p) + (p === 1 ? " pledge" : " pledges");
       fill.style.width = Math.min(p / goal, 1) * 100 + "%";
       req.style.left = (base / goal) * 100 + "%";
       req.hidden = !!goalOnly;
@@ -173,12 +171,11 @@
         });
         if (rows.length < 2) return;
         var head = rows[0].map(function (h) { return h.toLowerCase(); });
-        var fi = head.indexOf("ferguson"); if (fi < 0) fi = 0;
-        var di = head.indexOf("dyson"); if (di < 0) di = 1;
-        var f = toCount(rows[1][fi]);
-        var d = toCount(rows[1][di]);
-        if (f !== null) pledges.ferguson = f;
-        if (d !== null) pledges.dyson = d;
+        Object.keys(NAMES).forEach(function (who) {
+          var i = head.indexOf(who);
+          var v = i < 0 ? null : toCount(rows[1][i]);
+          if (v !== null) pledges[who] = v;
+        });
         renderTrackers();
       })
       .catch(function () { /* keep config values */ });
