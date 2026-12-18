@@ -587,3 +587,5 @@ mark { background: none; color: var(--pink); font-weight: 900; font-size: max(1.
   .site-footer .meta { margin-top: 2pt; font-size: 6.8pt; }
   .site-footer .meta a { display: none; }
 }
+
+.after-records { margin-top: 30px; }

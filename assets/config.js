@@ -22,10 +22,10 @@ window.RECALL = {
   circulators: 2,
   filedDate: "",                               // "2027-01-11" once SEL 350 is stamped. Drives the 90-day countdown
   vote: {                                      // Dec 17, 2026 vote on the TSC Plan. Leave null until confirmed from the record
-    ferguson: null,                            // "yes" | "no" | "abstain" | "absent"
-    dyson: null,
-    tally: "",                                 // e.g. "4-0"
-    sourceUrl: ""
+    ferguson: "yes",                            // "yes" | "no" | "abstain" | "absent"
+    dyson: "yes",
+    tally: "4-0",                                 // e.g. "4-0"
+    sourceUrl: "https://videoplayer.telvue.com/player/w9sPsSE7vna3XTN_39bs1rEXjVWF0kfP/playlists/5237/media/1074497"
   },
   verified: {                                  // flip to true only after checking the document
     fergusonVotedJuly2025Consent: true,
