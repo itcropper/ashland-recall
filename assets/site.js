@@ -157,6 +157,12 @@
     });
   }
 
+  if (typeof C.countsUpdated === "string" && C.countsUpdated.trim()) {
+    $all("[data-counts-updated]").forEach(function (el) {
+      el.textContent = " Last updated " + C.countsUpdated.trim() + ".";
+    });
+  }
+
   /* Optional live counts from a published CSV (row 1 headers, row 2 numbers) */
   if (isHttp(C.countCsvUrl) && window.fetch && document.querySelector("[data-tracker]")) {
     fetch(C.countCsvUrl.trim(), { credentials: "omit", cache: "no-store" })

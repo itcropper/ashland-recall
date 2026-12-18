@@ -17,9 +17,10 @@ window.RECALL = {
   signaturesEstimateText: "about 1,600 to 1,900 (estimate, awaiting the county's number)",
   bufferCount: 400,                            // goal = required + this many. null = use bufferPct
   bufferPct: 25,                               // goal = required * 1.25
-  pledges: { ferguson: 14, dyson: 14 },          // update by hand, or set countCsvUrl
+  pledges: { ferguson: 24, dyson: 25 },          // update by hand, or set countCsvUrl
+  countsUpdated: "December 18 at 1:39 PM",     // shown under the counts. Change it whenever pledges change
   countCsvUrl: "",                             // optional: published Google Sheet CSV with columns ferguson,dyson in row 2
-  circulators: 8,
+  circulators: 9,
   filedDate: "",                               // "2027-01-11" once SEL 350 is stamped. Drives the 90-day countdown
   vote: {                                      // Dec 17, 2026 vote on the TSC Plan. Leave null until confirmed from the record
     ferguson: "yes",                            // "yes" | "no" | "abstain" | "absent"

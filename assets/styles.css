@@ -590,3 +590,5 @@ mark { background: none; color: var(--pink); font-weight: 900; font-size: max(1.
 
 .after-records { margin-top: 30px; }
 .purpose { max-width: 62ch; margin-bottom: 26px; }
+.count-note { font-size: 15px; margin: 16px 0 0; max-width: 60ch; }
+#standing .count-note + .circulators { margin-top: 18px; }
