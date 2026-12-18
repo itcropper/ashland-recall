@@ -157,18 +157,23 @@ a:hover { color: var(--violet); }
 .deck { font-size: clamp(18px, 16px + .6vw, 23px); line-height: 1.45; margin: 16px 0 26px; max-width: 34ch; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 
-.hero-home h1 { font-size: clamp(31px, 20px + 3.4vw, 64px); line-height: 1.06; max-width: 17ch; }
-.hero-home .year { position: relative; display: block; width: max-content; font-size: clamp(150px, 70px + 22vw, 330px); line-height: .82; letter-spacing: -0.045em; margin: 6px 0 18px -0.04em; }
-.scribble { position: absolute; left: -3%; top: 30%; width: 106%; height: auto; overflow: visible; }
-.scribble path { fill: none; stroke: var(--pink); stroke-width: 12; stroke-linecap: round; }
-.hero-home .h1-rest { display: block; }
+.hero-kicker { display: inline-block; margin: 0 0 14px; padding: 8px 18px; border-radius: 999px; background: var(--pink); color: var(--white); font-weight: 900; font-size: clamp(18px, 15px + .8vw, 25px); line-height: 1.25; max-width: none; }
+.hero-home h1 { font-size: clamp(27px, 18px + 2.6vw, 50px); line-height: 1.08; }
+.hero-home .year { display: block; font-size: clamp(92px, 12px + 25vw, 250px); line-height: .82; letter-spacing: -0.045em; margin: 4px 0 22px -0.03em; }
+.hero-home .year-2 { display: inline-block; }
+.hero-home .h1-rest { display: block; max-width: 24ch; }
+@media (max-width: 560px) {
+  /* Phones: get the pledge button on the first screen */
+  .page-home .stage-more { display: none; }
+  .hero-home { padding-top: 14px; }
+  .hero-home .wrap-wide { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero-home .hero-actions { order: 1; margin-top: 20px; }
+  .hero-home .deck { order: 2; margin: 20px 0 14px; }
+}
 @media (min-width: 1000px) {
-  .hero-home .wrap-wide { display: grid; grid-template-columns: auto 1fr; column-gap: 56px; align-items: end; }
-  .hero-home h1 { display: contents; }
-  .hero-home .year { grid-column: 1; grid-row: 1 / span 3; margin-bottom: 0; }
-  .hero-home .h1-rest { grid-column: 2; grid-row: 1; font-size: clamp(36px, 2vw + 18px, 52px); max-width: 15ch; padding-bottom: 6px; }
-  .hero-home .deck { grid-column: 2; grid-row: 2; margin: 14px 0 22px; }
-  .hero-home .hero-actions { grid-column: 2; grid-row: 3; padding-bottom: 10px; }
+  .hero-home .year { font-size: clamp(180px, 18.4vw, 236px); white-space: nowrap; }
+  .hero-home .h1-rest { max-width: 30ch; }
+  .hero-home .deck { max-width: 52ch; }
 }
 
 /* ---------- Sections ---------- */
