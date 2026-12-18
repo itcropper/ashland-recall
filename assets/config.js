@@ -19,7 +19,7 @@ window.RECALL = {
   bufferPct: 25,                               // goal = required * 1.25
   pledges: { ferguson: 14, dyson: 14 },          // update by hand, or set countCsvUrl
   countCsvUrl: "",                             // optional: published Google Sheet CSV with columns ferguson,dyson in row 2
-  circulators: 2,
+  circulators: 8,
   filedDate: "",                               // "2027-01-11" once SEL 350 is stamped. Drives the 90-day countdown
   vote: {                                      // Dec 17, 2026 vote on the TSC Plan. Leave null until confirmed from the record
     ferguson: "yes",                            // "yes" | "no" | "abstain" | "absent"
@@ -28,7 +28,6 @@ window.RECALL = {
     sourceUrl: "https://videoplayer.telvue.com/player/w9sPsSE7vna3XTN_39bs1rEXjVWF0kfP/playlists/5237/media/1074497"
   },
   verified: {                                  // flip to true only after checking the document
-    fergusonVotedJuly2025Consent: true,
     dysonChairYears: true
   },
   sponsorLine: "Organized by Ashland parents and residents. Not affiliated with the Ashland School District."
