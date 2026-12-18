@@ -70,7 +70,6 @@ If the fetch fails, the pages fall back to the numbers in `pledges`.
 3. Settings > Pages > Build and deployment > Source: "Deploy from a branch". Branch `main`, folder `/ (root)`. Save.
 4. The site appears at `https://<account>.github.io/<repo>/` in a minute or two. All links are relative, so the project path works.
 5. Custom domain later: add a file named `CNAME` containing only the domain (for example `example.org`), set the DNS records GitHub lists, then enter the domain under Settings > Pages.
-6. At launch, remove `<meta name="robots" content="noindex">` from all three `index.html` files.
 
 To update "Last updated" in the footer, edit the date by hand in each of the three HTML files.
 
@@ -83,5 +82,4 @@ To update "Last updated" in the footer, edit the date by hand in each of the thr
 - [ ] Signature number from the Jackson County Clerk into `signaturesRequired`.
 - [ ] Google Form live, response sheet restricted, URL in `formUrl`.
 - [ ] `contactUrl` set if you want a contact link.
-- [ ] Remove the noindex meta tag from all three pages.
 - [ ] Update "Last updated" in all three footers.

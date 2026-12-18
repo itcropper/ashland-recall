@@ -2,10 +2,6 @@
   Ashland Recall site settings. This is the only file you should need to edit
   for day-to-day changes. Save, commit, push. GitHub Pages updates in a minute or two.
 
-  Launch note: all three pages carry <meta name="robots" content="noindex"> so search
-  engines skip them while the site is private. At launch, delete that one line from
-  index.html, ferguson/index.html and dyson/index.html.
-
   Rules:
   - vote: do not fill in until you have the Dec 17, 2026 record (minutes or recording)
     in front of you. Leave every value null until then.
