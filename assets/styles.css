@@ -605,3 +605,30 @@ mark { background: none; color: var(--pink); font-weight: 900; font-size: max(1.
 .portrait-num { aspect-ratio: 1; border-radius: 50%; border: 8px solid var(--white); box-shadow: 0 0 0 7px var(--indigo); background: var(--pink); color: var(--white); display: grid; place-items: center; }
 .portrait-num span { font-weight: 900; font-size: clamp(150px, 22vw, 230px); line-height: 1; letter-spacing: -0.04em; }
 @media print { .portrait-num { display: none !important; } }
+
+/* ---------- Plain-story layout for the board member pages ---------- */
+.story h2 { font-size: clamp(32px, 22px + 2.8vw, 56px); line-height: 1.05; max-width: 20ch; margin-bottom: 22px; }
+.story .wrap > p, .story .wrap-wide > p { font-size: clamp(19px, 17px + .6vw, 23px); line-height: 1.5; max-width: 58ch; }
+.story .wrap > p.src { font-size: 14px; margin-top: 28px; max-width: none; }
+@media (max-width: 899px) { .hero-bm .portrait-num { width: 132px; margin: 6px 0 4px; border-width: 5px; box-shadow: 0 0 0 4px var(--indigo); } .hero-bm .portrait-num span { font-size: 78px; } }
+.story-lilac { background: var(--lilac); padding: 30px 0 40px; }
+.story-lilac + .wave + .section { padding-top: 40px; }
+.story .hero-actions { margin-top: 26px; }
+.said { margin: 30px 0; }
+.said blockquote { width: fit-content; max-width: 100%; margin: 0; padding: 26px 28px; border-radius: var(--r-md); background: var(--indigo); color: var(--white); }
+.said blockquote p { font-weight: 900; font-size: clamp(26px, 20px + 2vw, 42px); line-height: 1.15; margin: 0; max-width: 24ch; }
+.said figcaption { margin-top: 12px; font-size: 15px; font-weight: 700; }
+.more { background: var(--lilac); border-radius: var(--r-md); margin-top: 14px; }
+.more summary { position: relative; list-style: none; cursor: pointer; padding: 20px 70px 20px 24px; font-weight: 900; font-size: 20px; line-height: 1.25; border-radius: var(--r-md); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%;
+  background: linear-gradient(var(--indigo), var(--indigo)) center / 14px 3px no-repeat, linear-gradient(var(--indigo), var(--indigo)) center / 3px 14px no-repeat, var(--white); }
+.more[open] summary::after { background: linear-gradient(var(--indigo), var(--indigo)) center / 14px 3px no-repeat, var(--white); }
+.more-in { padding: 0 24px 26px; }
+.more .record { background: var(--white); }
+.more .tag-record { background: var(--lilac); }
+.more .count { font-size: 14px; font-weight: 700; }
+.section + .section-tight { padding-top: 0; }
+.seat-why { font-size: 17px; line-height: 1.45; margin: 4px 0 20px; }
+@media print { .story h2 { font-size: 11pt; } .story .wrap > p, .said blockquote p { font-size: 8pt; } .said blockquote { background: none; color: var(--indigo); padding: 0; } .said { margin: 3pt 0; } .more::details-content { content-visibility: visible; display: block; } }
+.more-in .records + .intro { margin-top: 28px; }
