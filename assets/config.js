@@ -17,8 +17,8 @@ window.RECALL = {
   signaturesEstimateText: "about 1,600 to 1,900 (estimate, awaiting the county's number)",
   bufferCount: 400,                            // goal = required + this many. null = use bufferPct
   bufferPct: 25,                               // goal = required * 1.25
-  pledges: { ruby: 112, ferguson: 134, dyson: 134, hatch: 109 },          // update by hand, or set countCsvUrl
-  countsUpdated: "December 23 at 7:29 AM",     // shown under the counts. Change it whenever pledges change
+  pledges: { ruby: 113, ferguson: 135, dyson: 135, hatch: 110 },          // update by hand, or set countCsvUrl
+  countsUpdated: "December 23 at 8:28 AM",     // shown under the counts. Change it whenever pledges change
   countCsvUrl: "",                             // optional: published Google Sheet CSV with columns ruby,ferguson,dyson,hatch (numbers in row 2)
   circulators: 9,
   filedDate: "",                               // "2027-01-11" once SEL 350 is stamped. Drives the 90-day countdown
