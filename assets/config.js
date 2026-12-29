@@ -18,9 +18,9 @@ window.RECALL = {
   bufferCount: 400,                            // goal = required + this many. null = use bufferPct
   bufferPct: 25,                               // goal = required * 1.25
   pledges: { ruby: 125, ferguson: 147, dyson: 147, hatch: 122 },          // update by hand, or set countCsvUrl
-  countsUpdated: "December 28 at 4:28 PM",     // shown under the counts. Change it whenever pledges change
+  countsUpdated: "December 29 at 12:08 PM",     // shown under the counts. Change it whenever pledges change
   countCsvUrl: "",                             // optional: published Google Sheet CSV with columns ruby,ferguson,dyson,hatch (numbers in row 2)
-  circulators: 9,
+  circulators: 27,
   filedDate: "",                               // "2027-01-11" once SEL 350 is stamped. Drives the 90-day countdown
   vote: {                                      // Dec 17, 2026 vote on the TSC Plan. Leave null until confirmed from the record
     ruby: "yes",
