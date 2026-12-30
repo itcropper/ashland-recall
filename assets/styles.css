@@ -101,3 +101,8 @@ summary { cursor: pointer; padding: 14px 0 14px 20px; text-indent: -20px; font-s
 .btn-ghost { background: #fff; color: var(--main); } .fine .tracker { padding: 0; border: 0; margin-top: 18px; }
 .site-footer { background: var(--deep); color: #dbe5ec; } .site-footer a { color: #fff; }
 @media (min-width: 768px) { .band-pink > .wrap { padding: 48px; } }
+/* Header: slate bar across the top, Pledge as a solid button */
+.top { border-top: 8px solid var(--main); }
+.site-nav ul { align-items: center; }
+.site-nav .nav-pledge, .site-nav .nav-pledge:hover { background: var(--main); color: #fff; min-height: 40px; padding: 6px 20px; border-radius: 999px; text-decoration: none; }
+.site-nav .nav-pledge:hover { background: var(--deep); }
