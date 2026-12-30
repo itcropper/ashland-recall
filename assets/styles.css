@@ -101,8 +101,12 @@ summary { cursor: pointer; padding: 14px 0 14px 20px; text-indent: -20px; font-s
 .btn-ghost { background: #fff; color: var(--main); } .fine .tracker { padding: 0; border: 0; margin-top: 18px; }
 .site-footer { background: var(--deep); color: #dbe5ec; } .site-footer a { color: #fff; }
 @media (min-width: 768px) { .band-pink > .wrap { padding: 48px; } }
-/* Header: slate bar across the top, Pledge as a solid button */
-.top { border-top: 8px solid var(--main); }
+/* Header: full dark band, large site name, white Pledge button */
+.top { background: var(--deep); color: #fff; }
+.top .stage { color: #c9d6e0; border-bottom-color: #3d5163; }
+.top .stage-label, .top .brand { color: #fff; }
+.top .brand { font-size: 32px; letter-spacing: -.02em; line-height: 1.15; }
+.top a:focus-visible { outline-color: #fff; }
 .site-nav ul { align-items: center; }
-.site-nav .nav-pledge, .site-nav .nav-pledge:hover { background: var(--main); color: #fff; min-height: 40px; padding: 6px 20px; border-radius: 999px; text-decoration: none; }
-.site-nav .nav-pledge:hover { background: var(--deep); }
+.site-nav .nav-pledge, .site-nav .nav-pledge:hover { background: #fff; color: var(--deep); min-height: 40px; padding: 6px 20px; border-radius: 999px; text-decoration: none; }
+.site-nav .nav-pledge:hover { background: #dfe7ed; }
